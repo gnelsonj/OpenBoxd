@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1518" />
+    <title>OpenBoxd — your film life, kept local</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home"><span class="brand-mark">O</span><span>openboxd</span></a>
+        <button class="nav-link active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-view="diary"><span>▤</span> Diary</button>
+        <button class="nav-link" data-view="reviews"><span>✦</span> Reviews</button>
+        <button class="nav-link" data-view="watchlist"><span>♡</span> Watchlist</button>
+        <div class="sidebar-spacer"></div>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
+        <label class="import-small"><input id="file-input" type="file" accept=".zip,.csv" multiple hidden /> Import export</label>
+      </aside>
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" aria-label="Open menu">☰</button>
+          <div class="search"><span>⌕</span><input id="search-input" placeholder="Search your films" /></div>
+          <button id="log-button" class="primary">+ Log a film</button>
+        </header>
+        <div id="toast" role="status"></div>
+        <section id="view"></section>
+      </main>
+    </div>
+    <dialog id="log-dialog">
+      <form id="log-form" method="dialog">
+        <div class="modal-title"><h2>Log a film</h2><button value="cancel" class="icon-button">×</button></div>
+        <label>Film title<input required name="name" placeholder="e.g. The Apartment" /></label>
+        <div class="form-row"><label>Year<input name="year" inputmode="numeric" placeholder="1960" /></label><label>Watched on<input name="date" type="date" /></label></div>
+        <label>Rating <select name="rating"><option value="">No rating</option><option value="0.5">½</option><option value="1">★</option><option value="1.5">★½</option><option value="2">★★</option><option value="2.5">★★½</option><option value="3">★★★</option><option value="3.5">★★★½</option><option value="4">★★★★</option><option value="4.5">★★★★½</option><option value="5">★★★★★</option></select></label>
+        <label class="check"><input type="checkbox" name="liked" /> I liked it</label>
+        <label class="check"><input type="checkbox" name="watchlist" /> Add to my watchlist instead</label>
+        <label>Review <textarea name="review" rows="5" placeholder="A few thoughts…"></textarea></label>
+        <div class="modal-actions"><button value="cancel" class="quiet">Cancel</button><button value="default" class="primary">Save entry</button></div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

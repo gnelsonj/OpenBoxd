@@ -1,0 +1,8 @@
+{
+  "name": "openboxd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first home for your Letterboxd export",
+  "scripts": { "start": "python3 -m http.server 4173", "test": "node --check app.js" },
+  "license": "MIT"
+}
